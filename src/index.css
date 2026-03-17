@@ -1,0 +1,113 @@
+@import './styles/animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #1a1a2e;
+  --foreground: #e8e8e8;
+}
+
+body {
+  background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #2d2d4a 100%);
+  color: var(--foreground);
+  font-family: 'Roboto Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 像素风格滚动条 */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2D2D2D;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5D8C2E;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A7025;
+}
+
+/* 像素边框效果 */
+.pixel-border {
+  border: 4px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.pixel-border-sm {
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* 像素按钮效果 */
+.pixel-btn {
+  border: 4px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  transition: all 0.1s ease;
+  image-rendering: pixelated;
+}
+
+.pixel-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #000000;
+}
+
+/* 像素卡片效果 */
+.pixel-card {
+  border: 4px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+  background: linear-gradient(135deg, #3D3D3D 0%, #2D2D2D 100%);
+  transition: all 0.2s ease;
+}
+
+.pixel-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #000000;
+}
+
+/* 像素文字效果 */
+.pixel-text {
+  text-shadow: 2px 2px 0px #000000;
+  letter-spacing: 1px;
+}
+
+/* 噪点纹理覆盖层 */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 1000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 方块背景图案 */
+.block-pattern {
+  background-image: 
+    linear-gradient(rgba(93, 140, 46, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 140, 46, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* 动画延迟类 */
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
